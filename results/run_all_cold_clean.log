@@ -1,0 +1,97 @@
+==============================================================
+[run_all] lobcore acceptance  (root=/workspace)
+==============================================================
+[run_all] (1/6) native Rust core build (release)
+   Compiling lobcore v0.1.0 (/workspace)
+    Finished release [optimized] target(s) in 2.71s
+[run_all] (2/6) generate deterministic scenarios (100k tiers x8 x20k)
+[gen] full: compact=7.28 MB stride=14.56 MB ops=120000 q=20000
+[gen] approval rb2510_slip_full: app_rb2510_full_compact.lob 105.4 KB q0=300000
+[gen] approval rb2510_slip_r1: app_rb2510_r1_compact.lob 47.5 KB q0=300000
+[gen] approval hc2510_liquid: app_hc2510_compact.lob 60.3 KB q0=200000
+[gen] approval hc2511_liquid: app_hc2511_compact.lob 60.3 KB q0=200000
+[gen] approval rb2511_liquid: app_rb2511_compact.lob 60.3 KB q0=200000
+[gen] approval fg2510_liquid: app_fg2510_compact.lob 60.3 KB q0=200000
+[gen] done
+[run_all] (3/6) Gate 1: zero-error alignment vs Python reference
+[gate1] reference: 10.877s, 74,541,808 tier-steps, 20000 results
+[gate1] compact        fenwick  mismatches=   0 snapshot=True kernel_query=2.459ms OK
+[gate1] compact        block    mismatches=   0 snapshot=True kernel_query=3.264ms OK
+[gate1] compact        naive    mismatches=   0 snapshot=True kernel_query=183.610ms OK
+[gate1] reverse_stride fenwick  mismatches=   0 snapshot=True kernel_query=2.266ms OK
+[gate1] reverse_stride block    mismatches=   0 snapshot=True kernel_query=3.198ms OK
+[gate1] reverse_stride naive    mismatches=   0 snapshot=True kernel_query=181.474ms OK
+[gate1] running adversarial edge suite ...
+  edge hand_smoke                   checked both views x3 engines
+  edge empty_book                   checked both views x3 engines
+  edge single_level_partial         checked both views x3 engines
+  edge holes_deep_exhaust           checked both views x3 engines
+  edge wide_u128_products           checked both views x3 engines
+  edge max_width_mod_update         checked both views x3 engines
+  edge zero_ops_and_overcancel      checked both views x3 engines
+  edge fuzz_seed_101                checked both views x3 engines
+  edge fuzz_seed_102                checked both views x3 engines
+  edge fuzz_seed_103                checked both views x3 engines
+  edge fuzz_seed_104                checked both views x3 engines
+  edge fuzz_seed_105                checked both views x3 engines
+EDGE SUITE PASS: 24 view-checks, all exact
+[gate1] GATE 1 PASS — zero-error alignment
+[run_all] (4/6) Gate 2: risk approval console scenarios
+[gate2] PASS 01_slippage_spike_rejected: REJECT_SLIPPAGE
+[gate2] PASS 02_stale_book_state_rejected: REJECT_STALE
+[gate2] PASS 03_liquid_contract_approved: APPROVED
+[gate2] PASS 04_breaker_lock_intercepts: BLOCK_BREAKER
+[gate2] PASS 04b_breaker_monotonic_state: 1
+[gate2] PASS 05_quota_exhausted_queued: QUEUE_QUOTA
+[gate2] PASS 06_adjacent_liquid_approved: APPROVED
+[gate2] PASS 07_margin_insufficient_rejected: REJECT_MARGIN
+[gate2] PASS 08_tickets_permanently_locked: 7 tickets, all triggers+hash verified
+[gate2] ticket count=7 ids=['APV-000001', 'APV-000002', 'APV-000003', 'APV-000004', 'APV-000005', 'APV-000006', 'APV-000007']
+[gate2] ALL SCENARIOS PASS
+[run_all] (5/6) multi-route benchmark (Fenwick / Block / Naive / layouts)
+combo                                          median        min       tail      build      apply      query
+compact/fenwick-rank-bit                     19.801ms   17.597ms   23.499ms    2.532ms   14.941ms    2.159ms
+compact/block-b32                            13.932ms   13.286ms   14.323ms    2.047ms    7.501ms    4.245ms
+compact/block-b64                            12.331ms   12.028ms   13.102ms    2.071ms    7.209ms    3.050ms
+compact/block-b128                           11.954ms   11.808ms   13.091ms    2.022ms    7.175ms    2.821ms
+compact/naive-linear                        193.194ms  185.769ms  195.100ms    1.285ms    4.732ms  186.548ms
+reverse_stride/fenwick-rank-bit              21.346ms   19.585ms   22.678ms    2.103ms   16.837ms    2.238ms
+reverse_stride/block-b32                     12.176ms   11.305ms   13.447ms    1.475ms    6.631ms    3.938ms
+reverse_stride/block-b64                     10.632ms   10.138ms   12.712ms    1.519ms    6.470ms    2.713ms
+reverse_stride/block-b128                    10.617ms    9.897ms   12.901ms    1.493ms    6.425ms    2.558ms
+reverse_stride/naive-linear                 187.154ms  183.755ms  192.991ms    1.264ms    3.897ms  182.018ms
+reverse_stride/block-b64/dense-stage          9.855ms    9.325ms   10.447ms    1.626ms    5.539ms    2.717ms
+reverse_stride/fenwick/dense-stage           18.981ms   17.587ms   48.666ms    2.198ms   14.631ms    2.171ms
+
+wrote results/route_bench.json (VmHWM 39.5 MiB)
+[run_all] (6/6) Gate 3: five-pass end-to-end performance
+[gate3] building deterministic full scenario in-process ...
+[gate3] tiers ask=50000 bid=50000 ops=120000 queries=20000
+[gate3] warmup compact total=125.08 ms db=77.41
+[gate3] warmup reverse_stride total=91.31 ms db=46.53
+[gate3] compact        pass 1/5: total= 64.155 ms (pack=0.95 ffi=13.67 parse=1.55 decide=11.01 db=36.97) kernel build=1.75 apply=8.34 query=3.16
+[gate3] compact        pass 2/5: total= 67.953 ms (pack=0.88 ffi=11.88 parse=1.51 decide=10.86 db=42.81) kernel build=1.56 apply=7.02 query=2.91
+[gate3] compact        pass 3/5: total= 69.673 ms (pack=0.85 ffi=15.22 parse=1.49 decide=10.89 db=41.20) kernel build=1.70 apply=9.41 query=3.53
+[gate3] compact        pass 4/5: total= 67.585 ms (pack=0.96 ffi=11.71 parse=1.47 decide=10.36 db=43.07) kernel build=1.63 apply=6.68 query=2.98
+[gate3] compact        pass 5/5: total= 78.732 ms (pack=0.72 ffi=12.48 parse=1.53 decide=11.62 db=52.37) kernel build=1.59 apply=7.54 query=2.93
+[gate3] reverse_stride pass 1/5: total= 80.044 ms (pack=8.23 ffi=13.14 parse=1.98 decide=10.22 db=46.46) kernel build=1.52 apply=7.58 query=3.20
+[gate3] reverse_stride pass 2/5: total= 88.266 ms (pack=22.07 ffi=14.29 parse=1.70 decide=10.13 db=40.06) kernel build=1.87 apply=8.57 query=3.02
+[gate3] reverse_stride pass 3/5: total= 69.601 ms (pack=10.05 ffi=11.85 parse=1.46 decide=9.74 db=36.48) kernel build=1.53 apply=6.79 query=2.86
+[gate3] reverse_stride pass 4/5: total= 65.500 ms (pack=9.79 ffi=11.40 parse=1.44 decide=9.56 db=33.30) kernel build=1.62 apply=6.37 query=2.78
+[gate3] reverse_stride pass 5/5: total= 71.002 ms (pack=10.35 ffi=12.21 parse=1.37 decide=9.97 db=37.08) kernel build=1.48 apply=7.02 query=2.84
+
+[gate3] === summary ===
+  compact        median=67.953 ms tail(max)=78.732 ms min=64.155
+    kernel median: build=1.626 ms apply=7.536 ms query=2.977 ms serialize=0.100 ms
+  reverse_stride median=71.002 ms tail(max)=88.266 ms min=65.500
+    kernel median: build=1.529 ms apply=7.016 ms query=2.863 ms serialize=0.103 ms
+  speedup compact       : ref=10.877s / native_median=67.953ms = 160.1x (tail 138.1x)
+  speedup reverse_stride: ref=10.877s / native_median=71.002ms = 153.2x (tail 123.2x)
+  peak RSS = 85.7 MiB (limit 128) ; bench DB = 14.5 MB
+[gate3] GATE 3 PASS (100ms each=True, 100x=True, rss=True)
+[run_all] aggregate acceptance report
+[summarize] wrote /workspace/results/ACCEPTANCE_REPORT.md (5657 bytes)
+==============================================================
+[run_all] ALL STAGES COMPLETE. See results/ACCEPTANCE_REPORT.md
+==============================================================
+RUN_ALL_EXIT=0

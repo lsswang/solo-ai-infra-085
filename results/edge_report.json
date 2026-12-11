@@ -1,0 +1,128 @@
+{
+  "n_cases": 12,
+  "n_checks": 24,
+  "failures": [],
+  "ok": true,
+  "per_case": [
+    {
+      "case": "hand_smoke",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "hand_smoke",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "empty_book",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "empty_book",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "single_level_partial",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "single_level_partial",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "holes_deep_exhaust",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "holes_deep_exhaust",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "wide_u128_products",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "wide_u128_products",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "max_width_mod_update",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "max_width_mod_update",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "zero_ops_and_overcancel",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "zero_ops_and_overcancel",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_101",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_101",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_102",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_102",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_103",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_103",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_104",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_104",
+      "view": "stride",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_105",
+      "view": "compact",
+      "ok": true
+    },
+    {
+      "case": "fuzz_seed_105",
+      "view": "stride",
+      "ok": true
+    }
+  ]
+}

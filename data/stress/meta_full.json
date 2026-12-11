@@ -1,0 +1,20 @@
+{
+  "scale": "full",
+  "code": "RB2510",
+  "seed": 20261211,
+  "price_lo": 1000,
+  "tick": 1,
+  "multiplier": 10,
+  "redline_ticks": 24,
+  "n_rounds": 8,
+  "n_ask": 50000,
+  "n_bid": 50000,
+  "n_ops": 120000,
+  "n_queries": 20000,
+  "compact_blob": "data/stress/view_full_compact.lob",
+  "stride_blob": "data/stress/view_full_stride.lob",
+  "initial_ask_qty": 44961886,
+  "initial_bid_qty": 45086032,
+  "final_ask_qty": 220704116,
+  "final_bid_qty": 240793331
+}

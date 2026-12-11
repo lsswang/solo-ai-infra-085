@@ -1,0 +1,199 @@
+{
+  "gate": 2,
+  "all_pass": true,
+  "n_steps": 9,
+  "n_tickets": 7,
+  "steps": [
+    {
+      "step": "01_slippage_spike_rejected",
+      "expected": "REJECT_SLIPPAGE",
+      "actual": "REJECT_SLIPPAGE",
+      "pass": true,
+      "detail": {
+        "slip_ticks": 65,
+        "redline": 24,
+        "best": 3201,
+        "worst": 3266,
+        "turnover": 974254354,
+        "ticket": "APV-000001",
+        "stride_view_identical": true,
+        "reason": "worst-price slippage 65 ticks exceeds redline 24 ticks"
+      }
+    },
+    {
+      "step": "02_stale_book_state_rejected",
+      "expected": "REJECT_STALE",
+      "actual": "REJECT_STALE",
+      "pass": true,
+      "detail": {
+        "old_seq": 1,
+        "current_seq": 8,
+        "old_slip_ticks": 11,
+        "ticket": "APV-000002",
+        "reason": "stale book snapshot seq=1 while console current_seq=8; refresh the book before approval"
+      }
+    },
+    {
+      "step": "03_liquid_contract_approved",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "pass": true,
+      "detail": {
+        "slip_ticks": 2,
+        "best": 3201,
+        "worst": 3203,
+        "turnover": 640345629,
+        "margin_required": 768240000,
+        "ticket": "APV-000003",
+        "quota_after": 4231760000,
+        "margin_after": 49231760000
+      }
+    },
+    {
+      "step": "04_breaker_lock_intercepts",
+      "expected": "BLOCK_BREAKER",
+      "actual": "BLOCK_BREAKER",
+      "pass": true,
+      "detail": {
+        "ticket": "APV-000004",
+        "reason": "exchange circuit-breaker lock is active (monotonic switch)",
+        "api_unlock_refused": "HC2510: exchange breaker is locked and cannot be unlocked",
+        "sql_unlock": {
+          "blocked": true,
+          "error": "IntegrityError: circuit breaker switch is monotonic: unlock refused"
+        },
+        "impact_unchanged": {
+          "slip_ticks": 2,
+          "turnover": 640345629
+        }
+      }
+    },
+    {
+      "step": "04b_breaker_monotonic_state",
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "step": "05_quota_exhausted_queued",
+      "expected": "QUEUE_QUOTA",
+      "actual": "QUEUE_QUOTA",
+      "pass": true,
+      "detail": {
+        "ticket": "APV-000005",
+        "quota": 500000000,
+        "margin_required": 768240000,
+        "slip_ticks": 1,
+        "reason": "risk-officer quota 500000000 < required 768240000; routed to pending review queue"
+      }
+    },
+    {
+      "step": "06_adjacent_liquid_approved",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "pass": true,
+      "detail": {
+        "ticket": "APV-000006",
+        "slip_ticks": 1,
+        "reason": "fresh book, slippage/margin/breaker/quota all pass"
+      }
+    },
+    {
+      "step": "07_margin_insufficient_rejected",
+      "expected": "REJECT_MARGIN",
+      "actual": "REJECT_MARGIN",
+      "pass": true,
+      "detail": {
+        "ticket": "APV-000007",
+        "margin_remaining": 50000000,
+        "margin_required": 768240000,
+        "reason": "contract margin remaining 50000000 < required 768240000"
+      }
+    },
+    {
+      "step": "08_tickets_permanently_locked",
+      "expected": "all locked & intact",
+      "actual": "7 tickets, all triggers+hash verified",
+      "pass": true,
+      "detail": {
+        "ids_sequential": true,
+        "audit": [
+          {
+            "ticket": "APV-000001",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          },
+          {
+            "ticket": "APV-000002",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          },
+          {
+            "ticket": "APV-000003",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          },
+          {
+            "ticket": "APV-000004",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          },
+          {
+            "ticket": "APV-000005",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          },
+          {
+            "ticket": "APV-000006",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          },
+          {
+            "ticket": "APV-000007",
+            "hash_valid": true,
+            "update_blocked": true,
+            "delete_blocked": true,
+            "original_fields_kept": true,
+            "update_error": "IntegrityError: approval ticket is permanently locked: UPDATE refused",
+            "delete_error": "IntegrityError: approval ticket is permanently locked: DELETE refused"
+          }
+        ]
+      }
+    }
+  ],
+  "ticket_ids": [
+    "APV-000001",
+    "APV-000002",
+    "APV-000003",
+    "APV-000004",
+    "APV-000005",
+    "APV-000006",
+    "APV-000007"
+  ],
+  "failures": []
+}

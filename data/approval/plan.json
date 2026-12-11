@@ -1,0 +1,64 @@
+{
+  "contracts": {
+    "rb2510_slip_full": {
+      "code": "RB2510",
+      "kind": "slip",
+      "rounds": 8,
+      "compact_blob": "data/approval/app_rb2510_full_compact.lob",
+      "stride_blob": "data/approval/app_rb2510_full_stride.lob",
+      "designated_query_id": 0,
+      "designated_qty": 300000,
+      "redline_ticks": 24
+    },
+    "rb2510_slip_r1": {
+      "code": "RB2510",
+      "kind": "slip",
+      "rounds": 1,
+      "compact_blob": "data/approval/app_rb2510_r1_compact.lob",
+      "stride_blob": "data/approval/app_rb2510_r1_stride.lob",
+      "designated_query_id": 0,
+      "designated_qty": 300000,
+      "redline_ticks": 24
+    },
+    "hc2510_liquid": {
+      "code": "HC2510",
+      "kind": "liquid",
+      "rounds": 8,
+      "compact_blob": "data/approval/app_hc2510_compact.lob",
+      "stride_blob": "data/approval/app_hc2510_stride.lob",
+      "designated_query_id": 0,
+      "designated_qty": 200000,
+      "redline_ticks": 24
+    },
+    "hc2511_liquid": {
+      "code": "HC2511",
+      "kind": "liquid",
+      "rounds": 8,
+      "compact_blob": "data/approval/app_hc2511_compact.lob",
+      "stride_blob": "data/approval/app_hc2511_stride.lob",
+      "designated_query_id": 0,
+      "designated_qty": 200000,
+      "redline_ticks": 24
+    },
+    "rb2511_liquid": {
+      "code": "RB2511",
+      "kind": "liquid",
+      "rounds": 8,
+      "compact_blob": "data/approval/app_rb2511_compact.lob",
+      "stride_blob": "data/approval/app_rb2511_stride.lob",
+      "designated_query_id": 0,
+      "designated_qty": 200000,
+      "redline_ticks": 24
+    },
+    "fg2510_liquid": {
+      "code": "FG2510",
+      "kind": "liquid",
+      "rounds": 8,
+      "compact_blob": "data/approval/app_fg2510_compact.lob",
+      "stride_blob": "data/approval/app_fg2510_stride.lob",
+      "designated_query_id": 0,
+      "designated_qty": 200000,
+      "redline_ticks": 24
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "blob": "/workspace/data/stress/view_full_compact.lob",
+  "expected": "/workspace/data/stress/expected_full.bin",
+  "elapsed_s": 11.128909651997674,
+  "total_scanned_tiers": 74541808,
+  "n_queries": 20000,
+  "n_ops": 120000,
+  "n_ask": 50000,
+  "n_bid": 50000,
+  "python": "3.11.2"
+}

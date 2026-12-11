@@ -1,0 +1,139 @@
+{
+  "gate": 1,
+  "scale": "full",
+  "all_pass": true,
+  "reference": {
+    "blob": "/workspace/data/stress/view_full_compact.lob",
+    "expected": "/workspace/data/stress/expected_full.bin",
+    "elapsed_s": 11.128909651997674,
+    "total_scanned_tiers": 74541808,
+    "n_queries": 20000,
+    "n_ops": 120000,
+    "n_ask": 50000,
+    "n_bid": 50000,
+    "python": "3.11.2"
+  },
+  "reference_inproc_wall_s": 11.162332284999138,
+  "combos": [
+    {
+      "engine": 0,
+      "engine_name": "fenwick",
+      "n_results": 20000,
+      "record_mismatches": 0,
+      "snapshot_ok": true,
+      "snapshot_first_diff": null,
+      "first_mismatches": [],
+      "kernel_times_ns": {
+        "build": 2513683,
+        "apply": 18380154,
+        "query": 2516142,
+        "serialize": 349729,
+        "total": 23797872
+      },
+      "seq": 8,
+      "view": "compact",
+      "python_compare_wall_s": 0.06431599899951834
+    },
+    {
+      "engine": 1,
+      "engine_name": "block",
+      "n_results": 20000,
+      "record_mismatches": 0,
+      "snapshot_ok": true,
+      "snapshot_first_diff": null,
+      "first_mismatches": [],
+      "kernel_times_ns": {
+        "build": 1755895,
+        "apply": 8100184,
+        "query": 3229516,
+        "serialize": 423183,
+        "total": 13350579
+      },
+      "seq": 8,
+      "view": "compact",
+      "python_compare_wall_s": 0.04171134700300172
+    },
+    {
+      "engine": 2,
+      "engine_name": "naive",
+      "n_results": 20000,
+      "record_mismatches": 0,
+      "snapshot_ok": true,
+      "snapshot_first_diff": null,
+      "first_mismatches": [],
+      "kernel_times_ns": {
+        "build": 1652527,
+        "apply": 5309975,
+        "query": 187550944,
+        "serialize": 362811,
+        "total": 194793762
+      },
+      "seq": 8,
+      "view": "compact",
+      "python_compare_wall_s": 0.222694848998799
+    },
+    {
+      "engine": 0,
+      "engine_name": "fenwick",
+      "n_results": 20000,
+      "record_mismatches": 0,
+      "snapshot_ok": true,
+      "snapshot_first_diff": null,
+      "first_mismatches": [],
+      "kernel_times_ns": {
+        "build": 1651277,
+        "apply": 13568150,
+        "query": 2522683,
+        "serialize": 361395,
+        "total": 18092964
+      },
+      "seq": 8,
+      "view": "reverse_stride",
+      "python_compare_wall_s": 0.04627611699834233
+    },
+    {
+      "engine": 1,
+      "engine_name": "block",
+      "n_results": 20000,
+      "record_mismatches": 0,
+      "snapshot_ok": true,
+      "snapshot_first_diff": null,
+      "first_mismatches": [],
+      "kernel_times_ns": {
+        "build": 1859473,
+        "apply": 7051247,
+        "query": 3068609,
+        "serialize": 399643,
+        "total": 12218897
+      },
+      "seq": 8,
+      "view": "reverse_stride",
+      "python_compare_wall_s": 0.03882864399929531
+    },
+    {
+      "engine": 2,
+      "engine_name": "naive",
+      "n_results": 20000,
+      "record_mismatches": 0,
+      "snapshot_ok": true,
+      "snapshot_first_diff": null,
+      "first_mismatches": [],
+      "kernel_times_ns": {
+        "build": 1206387,
+        "apply": 3736694,
+        "query": 185665224,
+        "serialize": 327939,
+        "total": 190757587
+      },
+      "seq": 8,
+      "view": "reverse_stride",
+      "python_compare_wall_s": 0.21646809599769767
+    }
+  ],
+  "edge": {
+    "ok": true,
+    "n_cases": 12,
+    "n_checks": 24,
+    "failures": []
+  }
+}

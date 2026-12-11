@@ -1,0 +1,330 @@
+{
+  "gate": 3,
+  "engine": 1,
+  "passes_per_view": 5,
+  "single_core": true,
+  "views": {
+    "compact": {
+      "engine": 1,
+      "total": {
+        "median_ns": 54760819,
+        "min_ns": 53658177,
+        "max_ns": 57471658,
+        "median_ms": 54.760819,
+        "tail_max_ms": 57.471658,
+        "per_pass_ms": [
+          54.760819,
+          57.471658,
+          56.37814,
+          54.480544,
+          53.658177
+        ]
+      },
+      "stages": {
+        "pack_ns": {
+          "median_ns": 691751,
+          "min_ns": 624755,
+          "max_ns": 777078,
+          "median_ms": 0.691751,
+          "tail_max_ms": 0.777078,
+          "per_pass_ms": [
+            0.777078,
+            0.665002,
+            0.691751,
+            0.624755,
+            0.698166
+          ]
+        },
+        "ffi_ns": {
+          "median_ns": 10843770,
+          "min_ns": 9492184,
+          "max_ns": 11397570,
+          "median_ms": 10.84377,
+          "tail_max_ms": 11.39757,
+          "per_pass_ms": [
+            10.84377,
+            10.726319,
+            11.271578,
+            11.39757,
+            9.492184
+          ]
+        },
+        "parse_ns": {
+          "median_ns": 1445455,
+          "min_ns": 1412249,
+          "max_ns": 1484370,
+          "median_ms": 1.445455,
+          "tail_max_ms": 1.48437,
+          "per_pass_ms": [
+            1.412249,
+            1.415332,
+            1.445455,
+            1.452872,
+            1.48437
+          ]
+        },
+        "decide_ns": {
+          "median_ns": 9772626,
+          "min_ns": 9756835,
+          "max_ns": 10434836,
+          "median_ms": 9.772626,
+          "tail_max_ms": 10.434836,
+          "per_pass_ms": [
+            10.434836,
+            10.381256,
+            9.756835,
+            9.771834,
+            9.772626
+          ]
+        },
+        "db_ns": {
+          "median_ns": 32194790,
+          "min_ns": 31214766,
+          "max_ns": 34267416,
+          "median_ms": 32.19479,
+          "tail_max_ms": 34.267416,
+          "per_pass_ms": [
+            31.274303,
+            34.267416,
+            33.19823,
+            31.214766,
+            32.19479
+          ]
+        }
+      },
+      "kernel_phases": {
+        "build": {
+          "median_ns": 1423748,
+          "min_ns": 1368335,
+          "max_ns": 1572781,
+          "median_ms": 1.423748,
+          "tail_max_ms": 1.572781,
+          "per_pass_ms": [
+            1.423748,
+            1.411625,
+            1.368335,
+            1.572781,
+            1.45458
+          ]
+        },
+        "apply": {
+          "median_ns": 6097220,
+          "min_ns": 4826504,
+          "max_ns": 6602899,
+          "median_ms": 6.09722,
+          "tail_max_ms": 6.602899,
+          "per_pass_ms": [
+            6.057014,
+            6.09722,
+            6.477489,
+            6.602899,
+            4.826504
+          ]
+        },
+        "query": {
+          "median_ns": 2855705,
+          "min_ns": 2829998,
+          "max_ns": 2980406,
+          "median_ms": 2.855705,
+          "tail_max_ms": 2.980406,
+          "per_pass_ms": [
+            2.980406,
+            2.830914,
+            2.963948,
+            2.855705,
+            2.829998
+          ]
+        },
+        "serialize": {
+          "median_ns": 100202,
+          "min_ns": 95411,
+          "max_ns": 169823,
+          "median_ms": 0.100202,
+          "tail_max_ms": 0.169823,
+          "per_pass_ms": [
+            0.095411,
+            0.104619,
+            0.169823,
+            0.095786,
+            0.100202
+          ]
+        }
+      },
+      "blob_bytes_median": 7280640
+    },
+    "reverse_stride": {
+      "engine": 1,
+      "total": {
+        "median_ns": 66579032,
+        "min_ns": 61058236,
+        "max_ns": 67314697,
+        "median_ms": 66.579032,
+        "tail_max_ms": 67.314697,
+        "per_pass_ms": [
+          61.058236,
+          67.314697,
+          66.579032,
+          65.654421,
+          66.997799
+        ]
+      },
+      "stages": {
+        "pack_ns": {
+          "median_ns": 9317403,
+          "min_ns": 6701100,
+          "max_ns": 9625468,
+          "median_ms": 9.317403,
+          "tail_max_ms": 9.625468,
+          "per_pass_ms": [
+            6.7011,
+            9.317403,
+            9.291322,
+            9.625468,
+            9.517308
+          ]
+        },
+        "ffi_ns": {
+          "median_ns": 11166251,
+          "min_ns": 10538705,
+          "max_ns": 12420510,
+          "median_ms": 11.166251,
+          "tail_max_ms": 12.42051,
+          "per_pass_ms": [
+            10.538705,
+            11.166251,
+            11.081923,
+            12.42051,
+            11.94433
+          ]
+        },
+        "parse_ns": {
+          "median_ns": 1459954,
+          "min_ns": 1293173,
+          "max_ns": 1719689,
+          "median_ms": 1.459954,
+          "tail_max_ms": 1.719689,
+          "per_pass_ms": [
+            1.719689,
+            1.469704,
+            1.456122,
+            1.459954,
+            1.293173
+          ]
+        },
+        "decide_ns": {
+          "median_ns": 9512974,
+          "min_ns": 9490643,
+          "max_ns": 9738169,
+          "median_ms": 9.512974,
+          "tail_max_ms": 9.738169,
+          "per_pass_ms": [
+            9.512974,
+            9.512392,
+            9.490643,
+            9.556264,
+            9.738169
+          ]
+        },
+        "db_ns": {
+          "median_ns": 34489694,
+          "min_ns": 32569268,
+          "max_ns": 35835072,
+          "median_ms": 34.489694,
+          "tail_max_ms": 35.835072,
+          "per_pass_ms": [
+            32.569268,
+            35.835072,
+            35.243358,
+            32.576809,
+            34.489694
+          ]
+        }
+      },
+      "kernel_phases": {
+        "build": {
+          "median_ns": 1517493,
+          "min_ns": 1496036,
+          "max_ns": 1670192,
+          "median_ms": 1.517493,
+          "tail_max_ms": 1.670192,
+          "per_pass_ms": [
+            1.517493,
+            1.496036,
+            1.614112,
+            1.670192,
+            1.508243
+          ]
+        },
+        "apply": {
+          "median_ns": 6138051,
+          "min_ns": 5662788,
+          "max_ns": 7147115,
+          "median_ms": 6.138051,
+          "tail_max_ms": 7.147115,
+          "per_pass_ms": [
+            5.662788,
+            6.138051,
+            6.04164,
+            7.147115,
+            6.692435
+          ]
+        },
+        "query": {
+          "median_ns": 2864121,
+          "min_ns": 2732753,
+          "max_ns": 2969656,
+          "median_ms": 2.864121,
+          "tail_max_ms": 2.969656,
+          "per_pass_ms": [
+            2.732753,
+            2.864121,
+            2.785084,
+            2.939241,
+            2.969656
+          ]
+        },
+        "serialize": {
+          "median_ns": 98203,
+          "min_ns": 93370,
+          "max_ns": 105536,
+          "median_ms": 0.098203,
+          "tail_max_ms": 0.105536,
+          "per_pass_ms": [
+            0.09337,
+            0.105536,
+            0.096369,
+            0.099202,
+            0.098203
+          ]
+        }
+      },
+      "blob_bytes_median": 14560640
+    }
+  },
+  "speedup_vs_reference": {
+    "compact": {
+      "reference_elapsed_s": 11.128909651997674,
+      "reference_total_scanned_tiers": 74541808,
+      "native_median_s": 0.054760819,
+      "native_tail_s": 0.057471658,
+      "speedup_median": 203.22759694294697,
+      "speedup_vs_tail": 193.64170165401654
+    },
+    "reverse_stride": {
+      "reference_elapsed_s": 11.128909651997674,
+      "reference_total_scanned_tiers": 74541808,
+      "native_median_s": 0.066579032,
+      "native_tail_s": 0.067314697,
+      "speedup_median": 167.15337122951374,
+      "speedup_vs_tail": 165.32659505245448
+    }
+  },
+  "criteria": {
+    "each_pass_under_100ms": true,
+    "median_speedup_at_least_100x": true,
+    "peak_rss_mib": 86.2890625,
+    "rss_under_128mib": true,
+    "bench_db_bytes": 14450688
+  },
+  "all_pass": true
+}

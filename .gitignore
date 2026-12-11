@@ -1,0 +1,19 @@
+# Rust build artifacts
+/target/
+/.tmp/
+**/*.rs.bk
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# SQLite sidecars (the .db audit stores are kept as acceptance evidence)
+results/*.db-wal
+results/*.db-shm
+results/*-journal
+
+# OS/editor
+.DS_Store
+*.swp
